@@ -8,3 +8,10 @@ work/
 *.zip
 *.tmp
 *.png
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+state.json
+Local State
