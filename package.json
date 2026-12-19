@@ -1,0 +1,88 @@
+{
+  "name": "omniagent",
+  "version": "1.2.1",
+  "description": "Bring-your-own-key desktop coding agent",
+  "author": "OmniAgent",
+  "license": "MIT",
+  "private": true,
+  "main": "dist-electron/electron/main.js",
+  "type": "module",
+  "scripts": {
+    "dev": "npm run build:electron && concurrently -k \"vite --host 127.0.0.1\" \"wait-on http://127.0.0.1:5173 && cross-env OMNI_DEV=1 electron .\"",
+    "build:electron": "tsc -p tsconfig.electron.json",
+    "build": "tsc --noEmit && npm run build:electron && vite build",
+    "test": "tsx --test tests/*.test.ts",
+    "package": "npm run build && electron-builder",
+    "package:dir": "npm run build && electron-builder --dir",
+    "test:desktop": "npm run build && node tests/desktop-smoke.mjs",
+    "format": "prettier --write electron src shared tests *.json *.ts *.js *.html *.md",
+    "lint": "eslint electron src shared tests --max-warnings=0",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.electron.json --noEmit"
+  },
+  "dependencies": {
+    "ajv": "^8.20.0",
+    "diff": "^9.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-markdown": "^10.0.0",
+    "rehype-highlight": "^7.0.0",
+    "remark-gfm": "^4.0.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/diff": "^7.0.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "autoprefixer": "^10.4.20",
+    "concurrently": "^9.1.2",
+    "cross-env": "^7.0.3",
+    "electron": "^45.6.1",
+    "electron-builder": "^26.0.0",
+    "eslint": "^10.16.0",
+    "playwright": "^1.65.2",
+    "postcss": "^8.5.0",
+    "prettier": "^3.10.2",
+    "tailwindcss": "^3.4.17",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.3",
+    "typescript-eslint": "^8.74.0",
+    "vite": "^8.4.1",
+    "wait-on": "^8.0.2"
+  },
+  "build": {
+    "appId": "dev.omniagent.desktop",
+    "productName": "OmniAgent",
+    "directories": {
+      "output": "release-1.2.0"
+    },
+    "files": [
+      "dist/**",
+      "dist-electron/**",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "category": "public.app-category.developer-tools"
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Development"
+    }
+  },
+  "overrides": {
+    "minimatch": "^11.0.8",
+    "tar": "^8.0.2"
+  }
+}
